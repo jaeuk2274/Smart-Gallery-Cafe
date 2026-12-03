@@ -1,10 +1,10 @@
-# Smart Gallery Cafe (동경다방) — O2O 스마트 카페·갤러리·실시간 경매 플랫폼
+# 스마트 갤러리 카페 (Smart Gallery Cafe) — O2O 통합 플랫폼
 
 ## 1. 프로젝트 개요
 
 | 항목 | 내용 |
 |------|------|
-| **프로젝트명** | 동경다방 (DongKyeong) — 스마트 갤러리 카페 O2O 통합 플랫폼 |
+| **프로젝트명** | 스마트 갤러리 카페 (Smart Gallery Cafe) — O2O 통합 플랫폼 |
 | **진행 기간** | 2017 |
 | **서비스 형태** | 고객용 웹 · 모바일 앱 연동 API · 관리자 통합 백오피스 |
 | **서비스 내용** | 온·오프라인이 융합된 스마트 갤러리 카페를 위한 **QR코드 스마트 큐레이션 · 실시간 WebSocket 미술품 경매 · PG 결제 · 스마트 오더 · 커스텀 메뉴 · 좌석/매장 대관** 통합 O2O 플랫폼 |
@@ -37,7 +37,7 @@ flowchart LR
     App["모바일 앱 (QR 큐레이션 / 오더)"] -->|"REST / CORS / WebSocket"| Server
     Admin["관리자 백오피스 (JSP)"] --> Server
 
-    subgraph Server["동경다방 O2O 통합 서버 (Spring MVC + WebSocket + MyBatis)"]
+    subgraph Server["스마트 갤러리 카페 O2O 통합 서버 (Spring MVC + WebSocket + MyBatis)"]
         Auction["갤러리·실시간 경매 도메인<br/>(Gallery / WebSocket)"]
         Order["스마트 오더·커스텀 메뉴<br/>(Order / Menu / MyMenu / Material)"]
         Rent["좌석·매장 대관 예약<br/>(Rent)"]
@@ -61,7 +61,7 @@ src/main/
 │   │   └── ValueObject/        # 공통 회원·페이징 VO
 │   ├── Home/                   # 메인, 로그인/인증, 마이페이지, 공통 보안 유틸
 │   ├── Gallery/                # 갤러리 전시, QR 큐레이션, 실시간 경매·입찰, 거래 및 PG 결제
-│   ├── Order/                  # 동경오더 주문 접수·상태 관리·쿠폰/마일리지 적용
+│   ├── Order/                  # 스마트 오더 주문 접수·상태 관리·쿠폰/마일리지 적용
 │   ├── Menu/                   # 메뉴 및 카테고리 관리
 │   ├── MyMenu/                 # 사용자 커스텀 레시피(나만의 메뉴)
 │   ├── Material/               # 원재료 및 재고·상태 관리
@@ -91,7 +91,7 @@ src/main/
 
 ### 4-2. 스마트 오더 · 좌석/대관 예약 · 회원 마케팅
 
-- **스마트 오더(동경오더) & 커스텀 레시피(`MyMenu`)**
+- **스마트 오더 & 커스텀 레시피(`MyMenu`)**
   - 기본 메뉴와 원재료(`Material`) 조합을 개인화 레시피로 저장·재주문하는 커스텀 메뉴 모델 구현
   - 웹·모바일 앱 주문 접수, 할인/무료 쿠폰 및 마일리지 적용, 실시간 주문 상태 갱신
 - **시간대별 좌석 예약 & 매장 대관(`Rent`)**
@@ -109,7 +109,7 @@ src/main/
 sequenceDiagram
     actor Bidder as 경매 참여자 (웹 / 앱)
     participant WS as WebSocket 경매 핸들러
-    participant Server as 동경다방 O2O 서버
+    participant Server as 스마트 갤러리 카페 O2O 서버
     participant PG as KG이니시스 PG
 
     Bidder->>WS: 경매방 접속 및 일반/자동 입찰 요청
@@ -125,7 +125,7 @@ sequenceDiagram
 
 ```text
 [나만의 메뉴] 기본 메뉴 + 원재료 커스텀 레시피 저장
-  → [동경오더] 주문 요청 및 쿠폰(할인/무료)·마일리지 적용
+  → [스마트 오더] 주문 요청 및 쿠폰(할인/무료)·마일리지 적용
   → 매장 주문 접수 및 상태 실시간 갱신 → 픽업 완료
 ```
 
